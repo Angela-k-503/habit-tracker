@@ -191,6 +191,7 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
 .dialog-form.tracks-cumulative .reminder-at, .dialog-form.tracks-checkoff .reminder-interval, .dialog-form.tracks-timer .reminder-interval { display: none; }
 .tracking-fields label.disabled-option { opacity: .42; }
 .tracking-fields input[type="radio"] { margin: 0; flex: 0 0 20px; }
+.tracking-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .tracking-fields label { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; white-space: nowrap; }
 .quit-target-label { display: none; margin-left: 5px; color: var(--danger); }
 .dialog-form.is-quit .quit-target-label { display: inline; }
