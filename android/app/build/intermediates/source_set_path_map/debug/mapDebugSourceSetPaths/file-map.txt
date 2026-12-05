@@ -1,7 +1,0 @@
-com.example.wholehabits.app-pngs-0 C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\build\generated\res\pngs\debug
-com.example.wholehabits.app-resValues-1 C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\build\generated\res\resValues\debug
-com.example.wholehabits.app-packageDebugResources-2 C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.example.wholehabits.app-packageDebugResources-3 C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.example.wholehabits.app-debug-4 C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.example.wholehabits.app-debug-5 C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\debug\res
-com.example.wholehabits.app-main-6 C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\res

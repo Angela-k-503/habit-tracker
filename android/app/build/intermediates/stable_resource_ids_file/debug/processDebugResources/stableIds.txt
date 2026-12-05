@@ -1,1 +1,0 @@
-com.example.wholehabits:mipmap/ic_launcher = 0x7f010000
