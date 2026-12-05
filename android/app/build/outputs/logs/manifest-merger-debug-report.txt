@@ -1,0 +1,69 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:1:1-24:12
+INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:1:1-24:12
+INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:1:1-24:12
+INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:1:1-24:12
+	package
+		INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:1:11-69
+uses-permission#android.permission.INTERNET
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:2:5-67
+	android:name
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:2:22-64
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:3:5-77
+	android:name
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:3:22-74
+application
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:5:5-23:19
+INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:5:5-23:19
+	android:extractNativeLibs
+		INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml
+	android:label
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:8:9-37
+	android:icon
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:7:9-43
+	android:allowBackup
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:6:9-36
+	android:theme
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:9:9-72
+	android:usesCleartextTraffic
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:10:9-44
+activity#com.example.wholehabits.MainActivity
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:11:9-19:20
+	android:exported
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:14:13-36
+	android:configChanges
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:13:13-59
+	android:name
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:12:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:15:13-18:29
+action#android.intent.action.MAIN
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:16:17-69
+	android:name
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:16:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:17:17-77
+	android:name
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:17:27-74
+receiver#com.example.wholehabits.ReminderReceiver
+ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:20:9-22:40
+	android:exported
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:22:13-37
+	android:name
+		ADDED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml:21:13-45
+uses-sdk
+INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\angel\Documents\repo\Angela-k-503\Live\Habits\android\app\src\main\AndroidManifest.xml

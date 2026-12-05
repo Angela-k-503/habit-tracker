@@ -1,0 +1,7 @@
+#Sat Dec 05 16:29:11 PST 2026
+base.1=C\:\\Users\\angel\\Documents\\repo\\Angela-k-503\\Live\\Habits\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\7\\classes.dex
+path.1=7/classes.dex
+base.0=C\:\\Users\\angel\\Documents\\repo\\Angela-k-503\\Live\\Habits\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+renamed.1=classes2.dex
+renamed.0=classes.dex
+path.0=0/classes.dex

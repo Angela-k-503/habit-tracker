@@ -1,0 +1,13 @@
+[security]
+token_env = "HABIT_TRACKER_TOKEN"
+session_key_env = "HABIT_TRACKER_SESSION_KEY"
+session_cookie_http_only = true
+session_cookie_secure = true
+session_cookie_same_site = "Strict"
+loopback_hosts = ["localhost", "127.0.0.1", "::1"]
+content_security_policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+content_type_options = "nosniff"
+referrer_policy = "no-referrer"
+api_no_store = true
+require_requested_with = true
+require_json_writes = true

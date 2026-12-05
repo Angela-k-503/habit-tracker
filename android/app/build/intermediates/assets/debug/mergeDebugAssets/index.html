@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F5EF">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'none'">
+  <title>Whole Habits</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="store.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="wordmark" href="#home" aria-label="Whole Habits home">
+      <img class="brand-logo" src="/logo.svg" alt="">
+      <span>Whole Habits</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home" data-route="home" aria-label="Home">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#analytics" data-route="analytics" aria-label="Analytics">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="#settings" data-route="settings" aria-label="Settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <button class="add-nav" type="button" data-action="add-habit" aria-label="Add habit">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add habit</span>
+    </button>
+  </aside>
+
+  <main id="main">
+    <section id="home" class="screen" aria-labelledby="dateHeading">
+      <header class="date-header">
+        <div class="date-copy">
+          <label class="date-picker-label" for="focusDate" id="dateHeading">Choose a date</label>
+          <div class="date-line">
+            <input id="focusDate" type="date" aria-describedby="dateRelative">
+            <img id="androidHomeLogo" class="android-home-logo" alt="Whole Habits" hidden>
+          </div>
+          <div class="date-subline">
+            <span id="dateRelative">Today</span>
+            <button id="todayButton" class="text-button hidden" type="button">Today</button>
+          </div>
+        </div>
+        <div class="reminder-menu">
+          <button id="reminderBell" class="icon-button" type="button" aria-label="Habit reminders" aria-expanded="false" aria-controls="reminderInbox">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            <span id="reminderCount" class="notification-count hidden" aria-live="polite">0</span>
+          </button>
+          <section id="reminderInbox" class="notification-inbox hidden" role="dialog" aria-labelledby="notificationTitle">
+            <header class="notification-header">
+              <div>
+                <h2 id="notificationTitle">Reminders</h2>
+                <p id="notificationUnreadSummary" class="muted">No unread reminders</p>
+              </div>
+              <button id="markAllNotificationsRead" class="text-button" type="button">Mark all read</button>
+            </header>
+            <div id="notificationList" class="notification-list"></div>
+            <button id="notificationExpand" class="notification-expand hidden" type="button" aria-expanded="false">View all</button>
+            <section id="upcomingSection" class="upcoming-section hidden" aria-labelledby="upcomingTitle">
+              <h3 id="upcomingTitle">Upcoming</h3>
+              <div id="upcomingList" class="notification-list"></div>
+            </section>
+            <p id="notificationEmpty" class="notification-empty hidden">You're all caught up.</p>
+            <p id="notificationError" class="notification-error hidden" role="status"></p>
+          </section>
+        </div>
+      </header>
+      <p id="homeNotice" class="notice" role="status" aria-live="polite"></p>
+      <ol id="habitList" class="habit-list" aria-label="Habits for selected day"></ol>
+      <p id="emptyHabits" class="empty-state hidden">No habits scheduled for this day.</p>
+    </section>
+
+    <section id="analytics" class="screen hidden" aria-labelledby="analyticsHeading">
+      <h1 id="analyticsHeading">Analytics</h1>
+      <div class="analytics-grid">
+        <section class="panel reward-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Take a break</p><h2>Zero-Expectation Half-Day</h2></div>
+            <span id="rewardPoints" class="large-number">0</span>
+          </div>
+          <p>Points waiting · 14 points make a credit</p>
+          <div id="rewardList" class="reward-list"></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">Last 30 days</p><h2>Activity mix</h2>
+          <div id="activityMix" class="mix-list"></div>
+          <p id="mixSummary" class="muted"></p>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">All time</p><h2>Sessions</h2>
+          <strong id="allTimeSessions" class="large-number">0</strong>
+          <div id="allTimeDetails" class="metric-details"></div>
+        </section>
+        <section class="panel">
+          <p class="eyebrow">A good week</p><h2>Most active week</h2>
+          <div id="mostActiveWeek" class="metric-details">No activity yet.</div>
+        </section>
+        <section class="panel year-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Look back</p><h2>Yearly recap</h2></div>
+            <label class="year-select-label">Year
+              <select id="summaryYear" aria-label="Yearly recap year"></select>
+            </label>
+          </div>
+          <div id="yearSummary" class="metric-details"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="settings" class="screen hidden" aria-labelledby="settingsHeading">
+      <h1 id="settingsHeading">Settings</h1>
+      <button id="openArchived" class="settings-row" type="button">
+        <span><strong>Archived habits</strong><small>Restore a habit or remove its history</small></span>
+        <span><b id="archivedCount">0</b><span aria-hidden="true">›</span>
+      </button>
+      <section class="panel sync-panel">
+        <p class="eyebrow">Devices</p><h2>Sync with your PC</h2>
+        <label for="serverUrl">Server URL</label>
+        <input id="serverUrl" type="url" autocomplete="url" placeholder="http://192.168.1.20:8765">
+        <label for="serverToken">Token</label>
+        <input id="serverToken" type="password" autocomplete="off" placeholder="PC sync token">
+        <div class="sync-actions">
+          <button id="syncButton" class="primary-button" type="button">Sync</button>
+          <span id="pendingCount">0 changes waiting</span>
+        </div>
+        <p id="syncNotice" class="notice" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="#home" data-route="home" aria-label="Home">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#analytics" data-route="analytics" aria-label="Analytics">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
+      <span>Analytics</span>
+    </a>
+    <button type="button" data-action="add-habit" aria-label="Add habit">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add habit</span>
+    </button>
+    <a href="#settings" data-route="settings" aria-label="Settings">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modalContainer">
+    <!-- Habit (add/edit form, options) -->
+    <dialog id="habitDialog" class="modal-sheet" aria-labelledby="habitDialogTitle">
+      <form id="habitForm" class="dialog-form">
+        <header class="dialog-header">
+          <h2 id="habitDialogTitle">Add habit</h2>
+          <button class="icon-button" type="button" data-close="habitDialog" aria-label="Close">×</button>
+        </header>
+        <fieldset class="segmented">
+          <legend>Type</legend>
+          <label><input type="radio" name="habitType" value="build" checked> Build</label>
+          <label><input type="radio" name="habitType" value="quit"> Quit</label>
+        </fieldset>
+        <label for="habitName">Name</label>
+        <input id="habitName" name="name" maxlength="120" required>
+        <label for="habitTag">Tag <span class="muted">(optional)</span></label>
+        <input id="habitTag" name="tag" maxlength="40" placeholder="e.g. Body">
+
+        <fieldset class="segmented">
+          <legend>Tracking source</legend>
+          <label><input type="radio" name="trackingSource" value="manual" checked> Manual</label>
+          <label><input type="radio" name="trackingSource" value="automatic"> Automatic</label>
+        </fieldset>
+        <div class="automatic-fields">
+          <label for="habitApp">App</label>
+          <select id="habitApp" name="app">
+            <option value="">Choose an app</option>
+            <option value="reader">Reading app</option>
+            <option value="workout">Workout planner</option>
+            <option value="other">Other connected app</option>
+          </select>
+        </div>
+        <fieldset class="tracking-fields">
+          <legend>Track by</legend>
+          <label><input type="radio" name="trackBy" value="cumulative"> Cumulative</label>
+          <label><input type="radio" name="trackBy" value="timer" checked> Timer</label>
+          <label><input type="radio" name="trackBy" value="checkoff"> Check-off</label>
+        </fieldset>
+        <div class="cumulative-fields">
+          <label for="habitTarget">Target <span class="quit-target-label">Daily limit</span></label>
+          <div class="inline-fields"><input id="habitTarget" name="target" type="number" min="0" step="1" value="4"><input id="habitUnit" name="unit" maxlength="32" value="times" aria-label="Unit"></div>
+        </div>
+        <div class="timer-fields">
+          <label for="timerTarget">Duration <span class="quit-target-label">Daily limit</span></label>
+          <div class="inline-fields"><input id="timerTarget" name="duration" type="number" min="0" step="1" value="30"><select id="timerUnit" name="durationUnit" aria-label="Duration unit"><option value="minutes">minutes</option><option value="hours">hours</option></select></div>
+        </div>
+        <label for="habitStart">Start date</label>
+        <input id="habitStart" name="start_date" type="date" required>
+        <fieldset class="frequency-options">
+          <legend>Frequency</legend>
+          <label><input type="radio" name="frequencyType" value="daily" checked> Daily</label>
+          <label><input type="radio" name="frequencyType" value="weekdays"> Mon-Fri</label>
+          <label><input type="radio" name="frequencyType" value="custom"> Custom</label>
+        </fieldset>
+        <fieldset class="custom-days">
+          <legend>Choose days</legend>
+          <label><input type="checkbox" name="frequencyDay" value="0"> M</label>
+          <label><input type="checkbox" name="frequencyDay" value="1"> T</label>
+          <label><input type="checkbox" name="frequencyDay" value="2"> W</label>
+          <label><input type="checkbox" name="frequencyDay" value="3"> T</label>
+          <label><input type="checkbox" name="frequencyDay" value="4"> F</label>
+          <label><input type="checkbox" name="frequencyDay" value="5"> S</label>
+          <label><input type="checkbox" name="frequencyDay" value="6"> S</label>
+        </fieldset>
+        <fieldset class="segmented reminder-toggle">
+          <legend>Reminder</legend>
+          <label><input type="radio" name="reminderEnabled" value="false" checked> Off</label>
+          <label><input type="radio" name="reminderEnabled" value="true"> On</label>
+        </fieldset>
+        <div class="reminder-fields">
+          <div class="reminder-at"><label for="reminderTime">At</label><input id="reminderTime" type="time" value="09:00"></div>
+          <div class="reminder-interval"><label for="reminderHours">Every</label><div class="inline-fields"><input id="reminderHours" type="number" min="1" value="3"><span>hours, from 8:00 AM to 8:00 PM</span></div></div>
+        </div>
+        <section class="preview-panel" aria-label="Live preview">
+          <p class="eyebrow">Preview</p><div id="habitPreview" class="preview-row"><span class="preview-name">Your habit</span><span class="tag preview-tag"></span><span class="preview-control">□</span></div>
+        </section>
+        <p id="habitFormError" class="notice error" role="alert"></p>
+        <footer class="dialog-actions">
+          <button type="button" data-close="habitDialog">Cancel</button>
+          <button id="habitSubmit" class="primary-button" type="submit">Add habit</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="habitOptionsDialog" class="modal-sheet" aria-labelledby="optionsTitle">
+      <div class="options-content">
+        <h2 id="optionsTitle">Habit options</h2>
+        <p id="optionsHabitName"></p>
+        <div class="dialog-actions">
+          <button id="editHabitButton" class="primary-button" type="button">Edit</button>
+          <button id="archiveHabitButton" class="danger-button" type="button">Archive</button>
+          <button type="button" data-close="habitOptionsDialog">Cancel</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Timer (pause popup, edit time) -->
+    <dialog id="timerPauseDialog" class="modal-sheet" aria-labelledby="timerPauseTitle">
+      <div class="options-content">
+        <h2 id="timerPauseTitle">Timer paused</h2>
+        <p id="pausedTimerName"></p>
+        <div class="dialog-actions vertical-actions">
+          <button id="saveTimerButton" class="primary-button" type="button">Save and stop</button>
+          <button id="editTimerButton" type="button">Edit time</button>
+          <button id="resumeTimerButton" type="button">Resume</button>
+          <button id="discardTimerButton" class="danger-button" type="button">Discard session</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="editTimeDialog" class="modal-sheet" aria-labelledby="editTimeTitle">
+      <form id="editTimeForm" class="dialog-form">
+        <header class="dialog-header"><h2 id="editTimeTitle">Edit time</h2><button class="icon-button" type="button" data-close="editTimeDialog" aria-label="Close">×</button></header>
+        <div class="inline-fields">
+          <label for="editHours">Hours<input id="editHours" type="number" min="0" max="8760" value="0"></label>
+          <label for="editMinutes">Minutes<input id="editMinutes" type="number" min="0" max="59" value="0"></label>
+        </div>
+        <p id="editTimeError" class="notice error" role="alert"></p>
+        <footer class="dialog-actions"><button type="button" data-close="editTimeDialog">Cancel</button><button class="primary-button" type="submit">Save time</button></footer>
+      </form>
+    </dialog>
+
+    <!-- Archive (list, delete confirmation) -->
+    <dialog id="archivedDialog" class="modal-sheet" aria-labelledby="archivedTitle">
+      <div class="options-content">
+        <header class="dialog-header"><h2 id="archivedTitle">Archived habits</h2><button class="icon-button" type="button" data-close="archivedDialog" aria-label="Close">×</button></header>
+        <div id="archivedList" class="archived-list"></div>
+      </div>
+    </dialog>
+    <dialog id="deleteConfirmDialog" class="modal-sheet" aria-labelledby="deleteConfirmTitle">
+      <div class="options-content">
+        <h2 id="deleteConfirmTitle">Delete habit?</h2>
+        <p id="deleteConfirmMessage"></p>
+        <div class="dialog-actions"><button type="button" data-close="deleteConfirmDialog">Cancel</button><button id="confirmDeleteButton" class="danger-button" type="button" disabled>Delete (10)</button></div>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>

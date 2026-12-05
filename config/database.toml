@@ -1,0 +1,4 @@
+[database]
+path = "habits.sqlite3"
+timeout_seconds = 5.0
+foreign_keys = true
