@@ -23,19 +23,16 @@
   function syncFormControls(form) {
     const trackingSource = radioValue(form, "trackingSource");
     const trackBy = radioValue(form, "trackBy");
-    const trackLocked = form.dataset.trackLocked === "true";
-    const lockedTrackBy = form.dataset.lockedTrackBy;
     form.classList.toggle("is-automatic", trackingSource === "automatic");
     form.classList.toggle("tracks-timer", trackBy === "timer");
     form.classList.toggle("tracks-cumulative", trackBy === "cumulative");
     form.classList.toggle("tracks-checkoff", trackBy === "checkoff");
     form.querySelectorAll('.tracking-fields input[name="trackBy"]').forEach(input => {
-      input.disabled = (trackLocked && input.value !== lockedTrackBy) ||
-        (trackingSource === "automatic" && input.value === "timer");
+      input.disabled = trackingSource === "automatic" && input.value === "timer";
       input.closest("label").classList.toggle("disabled-option", input.disabled);
     });
     form.querySelectorAll('input[name="trackingSource"]').forEach(input => {
-      input.disabled = trackLocked && lockedTrackBy === "timer" && input.value === "automatic";
+      input.disabled = false;
       input.closest("label").classList.toggle("disabled-option", input.disabled);
     });
     form.querySelectorAll(".segmented input, .frequency-options input, .custom-days input").forEach(input => {
@@ -944,7 +941,7 @@
     $("#habitForm").addEventListener("change", event => {
       if (event.target.name === "trackingSource") {
         const timer = $('input[name="trackBy"][value="timer"]');
-        if (event.target.value === "automatic" && timer.checked && $("#habitForm").dataset.trackLocked !== "true") {
+        if (event.target.value === "automatic" && timer.checked) {
           setRadioValue($("#habitForm"), "trackBy", "checkoff");
         }
       }

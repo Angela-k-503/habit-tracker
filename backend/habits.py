@@ -275,10 +275,8 @@ def update_habit(db: sqlite3.Connection, habit_id: str, changes: object) -> dict
         if key in changes:
             candidate[key] = changes[key]
     has_history = history_count(db, habit_id) > 0
-    if has_history and (
-        candidate["start_date"] != old["start_date"] or candidate["track_by"] != old["track_by"]
-    ):
-        raise ValueError("Start date and tracking type are locked after the first history entry.")
+    if has_history and candidate["start_date"] != old["start_date"]:
+        raise ValueError("Start date is locked after the first history entry.")
     candidate.pop("id", None)
     normalized = _validate_habit(candidate, require_id=False)
     if not has_history and normalized["start_date"] < date.today().isoformat():
