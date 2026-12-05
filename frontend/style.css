@@ -179,7 +179,7 @@ html.android-webview .android-home-logo:not([hidden]) { display: block; }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .segmented, .frequency-options, .custom-days { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 9px 0; border: 0; }
 fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size: .9rem; font-weight: 720; }
-.segmented label, .frequency-options label, .custom-days label { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); font-weight: 550; transition: border-color 140ms ease, background-color 140ms ease; }
+.segmented label, .frequency-options label, .custom-days label { display: flex; flex: 1 1 0; min-width: 0; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); font-weight: 550; white-space: nowrap; transition: border-color 140ms ease, background-color 140ms ease; }
 .segmented label.selected-option, .frequency-options label.selected-option, .custom-days label.selected-option { border-color: rgb(58 122 82 / 55%); background: #E2E7DC; }
 .inline-fields { display: flex; align-items: center; gap: 10px; }
 .inline-fields > * { flex: 1; min-width: 0; }
