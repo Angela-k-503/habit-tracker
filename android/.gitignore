@@ -1,0 +1,12 @@
+# Gradle / build output
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.aab
+
+# Android Studio
+.idea/
+*.iml
+local.properties
