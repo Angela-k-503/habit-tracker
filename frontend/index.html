@@ -43,7 +43,28 @@
           <label class="date-picker-label" for="focusDate" id="dateHeading">Choose a date</label>
           <div class="date-line">
             <img id="androidHomeLogo" class="android-home-logo" alt="Whole Habits" hidden>
-            <input id="focusDate" type="date" aria-describedby="dateRelative">
+            <div class="home-date-wrap">
+              <input id="focusDate" type="text" readonly
+                aria-label="Choose date" aria-describedby="dateRelative">
+              <button id="focusDateToggle" type="button" aria-label="Choose date">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2"/>
+                  <path d="M16 3v4M8 3v4M3 10h18"/>
+                </svg>
+              </button>
+              <div id="homeCalendar" class="date-calendar hidden">
+                <div class="calendar-header">
+                  <button type="button" id="homeCalendarPrev" aria-label="Previous month">‹</button>
+                  <strong id="homeCalendarMonth"></strong>
+                  <button type="button" id="homeCalendarNext" aria-label="Next month">›</button>
+                </div>
+                <div class="calendar-weekdays">
+                  <span>Mo</span><span>Tu</span><span>We</span>
+                  <span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                </div>
+                <div id="homeCalendarDays" class="calendar-days"></div>
+              </div>
+            </div>
           </div>
           <div class="date-subline">
             <span id="dateRelative">Today</span>
@@ -163,7 +184,7 @@
       <form id="habitForm" class="dialog-form">
         <header class="dialog-header">
           <h2 id="habitDialogTitle">Add habit</h2>
-          <button class="icon-button" type="button" data-close="habitDialog" aria-label="Close">×</button>
+          <button class="icon-button" type="button" data-close="habitDialog" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </header>
         <fieldset class="segmented">
           <legend>Type</legend>

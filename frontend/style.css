@@ -73,7 +73,11 @@ main { width: min(calc(100% - 292px), 1450px); margin: 0 auto 0 292px; padding: 
 .android-home-logo { display: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px; object-fit: cover; }
 html.android-webview .android-home-logo:not([hidden]) { display: block; }
 .date-picker-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-#focusDate { width: auto; min-height: 48px; padding: 0; border: 0; background: transparent; font-family: Fraunces, Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 500; letter-spacing: -.035em; }
+.home-date-wrap { position: relative; display: flex; align-items: center; }
+#focusDate { width: auto; min-height: 48px; padding: 0 42px 0 0; border: 0; background: transparent; font-family: Fraunces, Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 500; letter-spacing: -.035em; cursor: pointer; }
+#focusDateToggle { position: absolute; right: 0; display: grid; width: 38px; min-height: 38px; place-items: center; padding: 7px; border: 0; background: transparent; color: var(--muted); }
+#focusDateToggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#focusDateToggle:hover { background: var(--surface); box-shadow: none; }
 #focusDate:hover { border-color: transparent; box-shadow: none; }
 .date-subline { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: .93rem; }
 .text-button { min-height: 32px; padding: 2px 8px; border: 0; background: transparent; color: var(--terracotta); font-weight: 700; }
@@ -180,6 +184,7 @@ html.android-webview .android-home-logo:not([hidden]) { display: block; }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 4px; }
 .dialog-header h2 { margin: 0; line-height: 1.2; }
 .dialog-header .icon-button { flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; display: grid; place-items: center; font-size: 1.5rem; line-height: 1; }
+#habitDialog .dialog-header .icon-button svg { width: 20px; height: 20px; display: block; }
 .segmented, .frequency-options, .custom-days { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 9px 0; border: 0; }
 fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size: .9rem; font-weight: 720; }
 .segmented label, .frequency-options label, .custom-days label { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); font-weight: 550; transition: border-color 140ms ease, background-color 140ms ease; }
@@ -270,4 +275,3 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
-#habitDialog .dialog-header .icon-button { transform: translateY(2px); }

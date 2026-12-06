@@ -224,7 +224,7 @@
   }
 
   async function renderHome() {
-    dateInput.value = state.date;
+    dateInput.value = formatStartDate(state.date);
     $("#dateRelative").textContent = relativeLabel(state.date);
     $("#todayButton").classList.toggle("hidden", state.date >= today);
     try {
@@ -477,9 +477,16 @@
   }
 
   function showDialog(id) {
-  const dialog = $("#" + id);
-  if (id === "habitDialog") $("#habitCalendar").classList.add("hidden");
-  if (dialog && !dialog.open) dialog.showModal();
+    const dialog = $("#" + id);
+
+    if (id === "habitDialog") {
+      $("#habitCalendar").classList.add("hidden");
+      $("#homeCalendar").classList.add("hidden");
+    }
+
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
   }
 
   function closeDialog(id) {
@@ -499,24 +506,24 @@ function formatStartDate(value) {
   });
 }
 
-function renderStartCalendar() {
+function renderCalendar(monthElement, gridElement, selected, minDate, maxDate) {
   const year = calendarView.getFullYear();
   const month = calendarView.getMonth();
 
-  $("#calendarMonth").textContent = calendarView.toLocaleDateString("en-US", {
+  $(monthElement).textContent = calendarView.toLocaleDateString("en-US", {
     month: "long",
     year: "numeric"
   });
 
-  const grid = $("#calendarDays");
+  const grid = $(gridElement);
   grid.replaceChildren();
 
   const firstDay = new Date(year, month, 1);
   const offset = (firstDay.getDay() + 6) % 7;
-  const selected = $("#habitStart").value;
 
   for (let i = 0; i < 42; i++) {
     const date = new Date(year, month, 1 - offset + i);
+
     const value = [
       date.getFullYear(),
       String(date.getMonth() + 1).padStart(2, "0"),
@@ -536,9 +543,32 @@ function renderStartCalendar() {
       button.classList.add("selected");
     }
 
-    button.disabled = value < today;
+    button.disabled =
+      (minDate && value < minDate) ||
+      (maxDate && value > maxDate);
+
     grid.append(button);
   }
+}
+
+function renderStartCalendar() {
+  renderCalendar(
+    "#calendarMonth",
+    "#calendarDays",
+    $("#habitStart").value,
+    today,
+    null
+  );
+}
+
+function renderHomeCalendar() {
+  renderCalendar(
+    "#homeCalendarMonth",
+    "#homeCalendarDays",
+    state.date,
+    null,
+    today
+  );
 }
 
 function toggleStartCalendar() {
@@ -554,6 +584,21 @@ function toggleStartCalendar() {
   } else {
     calendar.classList.add("hidden");
   }
+}
+
+function toggleHomeCalendar() {
+  const calendar = $("#homeCalendar");
+  const opening = calendar.classList.contains("hidden");
+
+  $("#habitCalendar").classList.add("hidden");
+
+  if (opening) {
+    const [year, month] = state.date.split("-").map(Number);
+    calendarView = new Date(year, month - 1, 1);
+    renderHomeCalendar();
+  }
+
+  calendar.classList.toggle("hidden", !opening);
 }
 
   function setFormHabit(habit) {
@@ -972,21 +1017,45 @@ function toggleStartCalendar() {
   }
 
   function configureDate() {
-    dateInput.max = today;
-    dateInput.value = today;
+    dateInput.value = formatStartDate(today);
     $("#habitStart").min = today;
-    dateInput.addEventListener("change", async () => {
-      state.date = dateInput.value > today ? today : dateInput.value;
-      if (dateInput.value > today) dateInput.value = today;
+
+    $("#focusDateToggle").addEventListener("click", toggleHomeCalendar);
+    dateInput.addEventListener("click", toggleHomeCalendar);
+
+    $("#homeCalendarPrev").addEventListener("click", () => {
+      calendarView.setMonth(calendarView.getMonth() - 1);
+      renderHomeCalendar();
+    });
+
+    $("#homeCalendarNext").addEventListener("click", () => {
+      calendarView.setMonth(calendarView.getMonth() + 1);
+      renderHomeCalendar();
+    });
+
+    $("#homeCalendarDays").addEventListener("click", async event => {
+      const button = event.target.closest("[data-date]");
+
+      if (!button || button.disabled) return;
+
+      state.date = button.dataset.date;
+      $("#homeCalendar").classList.add("hidden");
+
       await renderHome();
     });
+
     $("#todayButton").addEventListener("click", () => {
       state.date = today;
-      window.scrollTo({top: 0, behavior: reduceMotion ? "auto" : "smooth"});
+      $("#homeCalendar").classList.add("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+
       renderHome();
     });
   }
-
   async function init() {
     const yearSelect = $("#summaryYear");
     const thisYear = new Date().getFullYear();
