@@ -73,7 +73,7 @@ main { width: min(calc(100% - 292px), 1450px); margin: 0 auto 0 292px; padding: 
 .android-home-logo { display: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px; object-fit: cover; }
 html.android-webview .android-home-logo:not([hidden]) { display: block; }
 .date-picker-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-.home-date-wrap { position: relative; display: flex; align-items: center; gap: 6px; }
+.home-date-wrap { position: relative; display: flex; align-items: center; gap: 2px; }
 #focusDate { width: 5.8em; min-height: 48px; padding: 0; border: 0; background: transparent; font-family: Fraunces, Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 500; letter-spacing: -.035em; cursor: pointer; }
 #focusDateToggle { position: static; display: grid; flex: 0 0 38px; width: 38px; min-height: 38px; place-items: center; padding: 7px; border: 0; background: transparent; color: var(--muted); }
 #focusDateToggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -262,7 +262,6 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
   .date-header { margin-bottom: 23px; }
   .date-subline { font-size: 1.55rem; }
   #focusDate { max-width: calc(100vw - 100px); font-size: 1.55rem; }
-  #focusDate { width: 6.2em; }
   .habit-row { grid-template-columns: 26px minmax(0, 1fr) auto; gap: 6px; }
   .habit-controls { gap: 4px; }
   .control-button { width: 42px; min-width: 42px; height: 42px; }

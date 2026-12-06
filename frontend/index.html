@@ -67,29 +67,27 @@
               </div>
             </div>
             <div class="reminder-menu">
-              <div class="reminder-menu">
-                <button id="reminderBell" class="icon-button" type="button" aria-label="Habit reminders" aria-expanded="false" aria-controls="reminderInbox">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
-                  <span id="reminderCount" class="notification-count hidden" aria-live="polite">0</span>
-                </button>
-                <section id="reminderInbox" class="notification-inbox hidden" role="dialog" aria-labelledby="notificationTitle">
-                  <header class="notification-header">
-                    <div>
-                      <h2 id="notificationTitle">Reminders</h2>
-                      <p id="notificationUnreadSummary" class="muted">No unread reminders</p>
-                    </div>
-                    <button id="markAllNotificationsRead" class="text-button" type="button">Mark all read</button>
-                  </header>
-                  <div id="notificationList" class="notification-list"></div>
-                  <button id="notificationExpand" class="notification-expand hidden" type="button" aria-expanded="false">View all</button>
-                  <section id="upcomingSection" class="upcoming-section hidden" aria-labelledby="upcomingTitle">
-                    <h3 id="upcomingTitle">Upcoming</h3>
-                    <div id="upcomingList" class="notification-list"></div>
-                  </section>
-                  <p id="notificationEmpty" class="notification-empty hidden">You're all caught up.</p>
-                  <p id="notificationError" class="notification-error hidden" role="status"></p>
+              <button id="reminderBell" class="icon-button" type="button" aria-label="Habit reminders" aria-expanded="false" aria-controls="reminderInbox">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+                <span id="reminderCount" class="notification-count hidden" aria-live="polite">0</span>
+              </button>
+              <section id="reminderInbox" class="notification-inbox hidden" role="dialog" aria-labelledby="notificationTitle">
+                <header class="notification-header">
+                  <div>
+                    <h2 id="notificationTitle">Reminders</h2>
+                    <p id="notificationUnreadSummary" class="muted">No unread reminders</p>
+                  </div>
+                  <button id="markAllNotificationsRead" class="text-button" type="button">Mark all read</button>
+                </header>
+                <div id="notificationList" class="notification-list"></div>
+                <button id="notificationExpand" class="notification-expand hidden" type="button" aria-expanded="false">View all</button>
+                <section id="upcomingSection" class="upcoming-section hidden" aria-labelledby="upcomingTitle">
+                  <h3 id="upcomingTitle">Upcoming</h3>
+                  <div id="upcomingList" class="notification-list"></div>
                 </section>
-              </div>
+                <p id="notificationEmpty" class="notification-empty hidden">You're all caught up.</p>
+                <p id="notificationError" class="notification-error hidden" role="status"></p>
+              </section>
             </div>
           </div>
           <div class="date-subline">
