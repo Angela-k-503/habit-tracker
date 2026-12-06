@@ -84,7 +84,7 @@ html.android-webview .android-home-logo:not([hidden]) { display: block; }
 .icon-button { display: grid; width: 46px; min-width: 46px; height: 46px; place-items: center; padding: 0; border-color: transparent; border-radius: 50%; background: transparent; color: var(--muted); }
 .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .icon-button:hover { border-color: var(--line); background: var(--surface-raised); color: var(--ink); }
-.reminder-menu { position: relative; z-index: 8; }
+.reminder-menu { position: relative; z-index: 8; margin-left: 48px; flex-shrink: 0; }
 .notification-count { position: absolute; top: -3px; right: -3px; display: grid; min-width: 20px; height: 20px; place-items: center; padding: 0 5px; border: 2px solid var(--bg); border-radius: 99px; background: var(--terracotta); color: white; font-size: .68rem; font-weight: 800; line-height: 1; }
 .notification-inbox { position: absolute; top: calc(100% + 10px); right: 0; z-index: 10; display: grid; width: min(390px, calc(100vw - 32px)); max-height: min(72vh, 620px); gap: 12px; padding: 17px; overflow: auto; border: 1px solid var(--line); border-radius: 17px; background: var(--bg); box-shadow: var(--shadow); }
 .notification-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
@@ -262,6 +262,7 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
   .date-header { margin-bottom: 23px; }
   .date-subline { font-size: 1.55rem; }
   #focusDate { max-width: calc(100vw - 100px); font-size: 1.55rem; }
+  .reminder-menu { margin-left: 22px; }
   .habit-row { grid-template-columns: 26px minmax(0, 1fr) auto; gap: 6px; }
   .habit-controls { gap: 4px; }
   .control-button { width: 42px; min-width: 42px; height: 42px; }
