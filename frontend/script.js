@@ -477,8 +477,9 @@
   }
 
   function showDialog(id) {
-    const dialog = $("#" + id);
-    if (dialog && !dialog.open) dialog.showModal();
+  const dialog = $("#" + id);
+  if (id === "habitDialog") $("#habitCalendar").classList.add("hidden");
+  if (dialog && !dialog.open) dialog.showModal();
   }
 
   function closeDialog(id) {

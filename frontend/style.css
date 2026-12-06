@@ -177,7 +177,9 @@ html.android-webview .android-home-logo:not([hidden]) { display: block; }
 .dialog-form, .options-content { display: grid; gap: 11px; padding: 26px; }
 .dialog-form > label, .dialog-form label { font-size: 1rem; font-weight: 650; }
 .dialog-form fieldset legend { font-size: 1rem; }
-.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 4px; }
+.dialog-header h2 { margin: 0; line-height: 1.2; }
+.dialog-header .icon-button { flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; display: grid; place-items: center; font-size: 1.5rem; line-height: 1; }
 .segmented, .frequency-options, .custom-days { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 9px 0; border: 0; }
 fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size: .9rem; font-weight: 720; }
 .segmented label, .frequency-options label, .custom-days label { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); font-weight: 550; transition: border-color 140ms ease, background-color 140ms ease; }
@@ -267,3 +269,5 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+#habitDialog .dialog-header .icon-button { transform: translateY(2px); }
