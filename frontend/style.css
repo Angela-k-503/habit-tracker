@@ -206,13 +206,14 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
 .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .calendar-header button { width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; font-size: 1.4rem; }
 .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
-.calendar-weekdays { margin-bottom: 6px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.calendar-weekdays { margin-bottom: 6px; color: var(--muted); font-size: .85rem; font-weight: 700; }
 .calendar-days button { min-height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; font-size: .85rem; }
 .calendar-days button:hover:not(:disabled) { background: var(--surface-strong); box-shadow: none; }
 .calendar-days button.selected { background: var(--green); color: white; }
 .calendar-days button:disabled { opacity: .3; cursor: not-allowed; }
 .calendar-days button.outside-month { color: var(--muted); }
-.calendar-today { display: block; margin: 10px auto 0; }
+.calendar-today { display: block; width: 100%; margin: 10px auto 0; padding: 8px; }
+.calendar-today:disabled { opacity: .35; cursor: not-allowed; }
 .tracking-fields label.disabled-option { opacity: .42; }
 .tracking-fields input[type="radio"] { margin: 0; flex: 0 0 20px; }
 .tracking-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; padding: 9px 0; border: 0; }

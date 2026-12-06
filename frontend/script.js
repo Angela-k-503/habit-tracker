@@ -596,6 +596,21 @@ function toggleStartCalendar() {
   }
 }
 
+let homeCalendarHistoryEntry = false;
+
+function closeHomeCalendar() {
+  const calendar = $("#homeCalendar");
+
+  if (calendar.classList.contains("hidden")) return;
+
+  calendar.classList.add("hidden");
+
+  if (homeCalendarHistoryEntry) {
+    homeCalendarHistoryEntry = false;
+    history.back();
+  }
+}
+
 function toggleHomeCalendar() {
   const calendar = $("#homeCalendar");
   const opening = calendar.classList.contains("hidden");
@@ -606,9 +621,13 @@ function toggleHomeCalendar() {
     const [year, month] = state.date.split("-").map(Number);
     calendarView = new Date(year, month - 1, 1);
     renderHomeCalendar();
-  }
+    calendar.classList.remove("hidden");
 
-  calendar.classList.toggle("hidden", !opening);
+    history.pushState({ homeCalendarOpen: true }, "", location.href);
+    homeCalendarHistoryEntry = true;
+  } else {
+    closeHomeCalendar();
+  }
 }
 
   function setFormHabit(habit) {
@@ -1049,16 +1068,41 @@ function toggleHomeCalendar() {
       if (!button || button.disabled) return;
 
       state.date = button.dataset.date;
-      $("#homeCalendar").classList.add("hidden");
+      closeHomeCalendar();
 
       await renderHome();
     });
 
     $("#homeCalendarToday").addEventListener("click", () => {
       state.date = today;
-      $("#homeCalendar").classList.add("hidden");
+      closeHomeCalendar();
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       renderHome();
+    });
+    document.addEventListener("click", event => {
+      if (
+        !$("#homeCalendar").classList.contains("hidden") &&
+        !event.target.closest(".home-date-wrap")
+      ) {
+        closeHomeCalendar();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (
+        !$("#homeCalendar").classList.contains("hidden") &&
+        (event.key === "Escape" || (isAndroid && event.key === "Backspace"))
+      ) {
+        event.preventDefault();
+        closeHomeCalendar();
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      if (!$("#homeCalendar").classList.contains("hidden")) {
+        homeCalendarHistoryEntry = false;
+        $("#homeCalendar").classList.add("hidden");
+      }
     });
   }
   async function init() {
