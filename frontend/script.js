@@ -224,9 +224,9 @@
   }
 
   async function renderHome() {
-    dateInput.value = formatStartDate(state.date);
-    $("#dateRelative").textContent = relativeLabel(state.date);
-    $("#todayButton").classList.toggle("hidden", state.date >= today);
+    dateInput.value = formatHomeDate(state.date);
+    const [year, month, day] = state.date.split("-").map(Number);
+    $("#dateRelative").textContent = new Date(year, month - 1, day).toLocaleDateString("en-US", { weekday: "long" });
     try {
       state.habits = await Store.getHabits(state.date);
       state.timer = await Store.getTimer();
@@ -502,6 +502,16 @@ function formatStartDate(value) {
   return new Date(year, month - 1, day).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
+    year: "numeric"
+  });
+}
+
+function formatHomeDate(value) {
+  if (!value) return "";
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
     year: "numeric"
   });
 }
@@ -1017,7 +1027,7 @@ function toggleHomeCalendar() {
   }
 
   function configureDate() {
-    dateInput.value = formatStartDate(today);
+    dateInput.value = formatHomeDate(today);
     $("#habitStart").min = today;
 
     $("#focusDateToggle").addEventListener("click", toggleHomeCalendar);
@@ -1044,15 +1054,10 @@ function toggleHomeCalendar() {
       await renderHome();
     });
 
-    $("#todayButton").addEventListener("click", () => {
+    $("#homeCalendarToday").addEventListener("click", () => {
       state.date = today;
       $("#homeCalendar").classList.add("hidden");
-
-      window.scrollTo({
-        top: 0,
-        behavior: reduceMotion ? "auto" : "smooth"
-      });
-
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       renderHome();
     });
   }

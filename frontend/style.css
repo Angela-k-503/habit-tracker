@@ -212,6 +212,7 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
 .calendar-days button.selected { background: var(--green); color: white; }
 .calendar-days button:disabled { opacity: .3; cursor: not-allowed; }
 .calendar-days button.outside-month { color: var(--muted); }
+.calendar-today { display: block; margin: 10px auto 0; }
 .tracking-fields label.disabled-option { opacity: .42; }
 .tracking-fields input[type="radio"] { margin: 0; flex: 0 0 20px; }
 .tracking-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; padding: 9px 0; border: 0; }
