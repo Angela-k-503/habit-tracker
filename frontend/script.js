@@ -579,6 +579,8 @@ function renderHomeCalendar() {
     null,
     today
   );
+
+  $("#homeCalendarToday").disabled = state.date === today;
 }
 
 function toggleStartCalendar() {
@@ -1068,7 +1070,7 @@ function toggleHomeCalendar() {
       if (!button || button.disabled) return;
 
       state.date = button.dataset.date;
-      closeHomeCalendar();
+      renderHomeCalendar();
 
       await renderHome();
     });
