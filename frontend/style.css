@@ -67,7 +67,7 @@ input[type="radio"], input[type="checkbox"] { width: 20px; min-height: 20px; hei
 main { width: min(calc(100% - 292px), 1450px); margin: 0 auto 0 292px; padding: 36px 34px 56px; }
 .screen { animation: appear 180ms ease-out; }
 @keyframes appear { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-.date-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.date-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .date-copy { display: grid; gap: 2px; }
 .date-line { display: flex; align-items: center; gap: 12px; }
 .android-home-logo { display: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px; object-fit: cover; }
@@ -79,12 +79,12 @@ html.android-webview .android-home-logo:not([hidden]) { display: block; }
 #focusDateToggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #focusDateToggle:hover { background: var(--surface); box-shadow: none; }
 #focusDate:hover { border-color: transparent; box-shadow: none; }
-.date-subline { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 500; letter-spacing: -.035em; }
+.date-subline { display: flex; align-items: center; gap: 14px; margin: -16px 0 22px; color: var(--muted); font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 400; letter-spacing: -.035em; }
 .text-button { min-height: 32px; padding: 2px 8px; border: 0; background: transparent; color: var(--terracotta); font-weight: 700; }
 .icon-button { display: grid; width: 46px; min-width: 46px; height: 46px; place-items: center; padding: 0; border-color: transparent; border-radius: 50%; background: transparent; color: var(--muted); }
 .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .icon-button:hover { border-color: var(--line); background: var(--surface-raised); color: var(--ink); }
-.reminder-menu { position: relative; z-index: 8; margin-left: 48px; flex-shrink: 0; }
+.reminder-menu { position: relative; z-index: 8; }
 .notification-count { position: absolute; top: -3px; right: -3px; display: grid; min-width: 20px; height: 20px; place-items: center; padding: 0 5px; border: 2px solid var(--bg); border-radius: 99px; background: var(--terracotta); color: white; font-size: .68rem; font-weight: 800; line-height: 1; }
 .notification-inbox { position: absolute; top: calc(100% + 10px); right: 0; z-index: 10; display: grid; width: min(390px, calc(100vw - 32px)); max-height: min(72vh, 620px); gap: 12px; padding: 17px; overflow: auto; border: 1px solid var(--line); border-radius: 17px; background: var(--bg); box-shadow: var(--shadow); }
 .notification-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
