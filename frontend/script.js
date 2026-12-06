@@ -486,6 +486,75 @@
     if (dialog && dialog.open) dialog.close();
   }
 
+  let calendarView = new Date();
+
+function formatStartDate(value) {
+  if (!value) return "";
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+}
+
+function renderStartCalendar() {
+  const year = calendarView.getFullYear();
+  const month = calendarView.getMonth();
+
+  $("#calendarMonth").textContent = calendarView.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric"
+  });
+
+  const grid = $("#calendarDays");
+  grid.replaceChildren();
+
+  const firstDay = new Date(year, month, 1);
+  const offset = (firstDay.getDay() + 6) % 7;
+  const selected = $("#habitStart").value;
+
+  for (let i = 0; i < 42; i++) {
+    const date = new Date(year, month, 1 - offset + i);
+    const value = [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")
+    ].join("-");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = date.getDate();
+    button.dataset.date = value;
+
+    if (date.getMonth() !== month) {
+      button.classList.add("outside-month");
+    }
+
+    if (value === selected) {
+      button.classList.add("selected");
+    }
+
+    button.disabled = value < today;
+    grid.append(button);
+  }
+}
+
+function toggleStartCalendar() {
+  const calendar = $("#habitCalendar");
+  const opening = calendar.classList.contains("hidden");
+
+  if (opening) {
+    const value = $("#habitStart").value || today;
+    const [year, month] = value.split("-").map(Number);
+    calendarView = new Date(year, month - 1, 1);
+    renderStartCalendar();
+    calendar.classList.remove("hidden");
+  } else {
+    calendar.classList.add("hidden");
+  }
+}
+
   function setFormHabit(habit) {
     const form = $("#habitForm");
     const history = Boolean(habit && habit.history_count > 0);
@@ -1041,6 +1110,31 @@
         renderHome();
       }
     }, {passive: true});
+
+    $("#habitStartToggle").addEventListener("click", toggleStartCalendar);
+
+    $("#habitStartDisplay").addEventListener("click", () => {
+      if (!$("#habitStartDisplay").disabled) toggleStartCalendar();
+    });
+
+    $("#calendarPrev").addEventListener("click", () => {
+      calendarView.setMonth(calendarView.getMonth() - 1);
+      renderStartCalendar();
+    });
+
+    $("#calendarNext").addEventListener("click", () => {
+      calendarView.setMonth(calendarView.getMonth() + 1);
+      renderStartCalendar();
+    });
+
+    $("#calendarDays").addEventListener("click", event => {
+      const button = event.target.closest("[data-date]");
+      if (!button || button.disabled) return;
+
+      $("#habitStart").value = button.dataset.date;
+      $("#habitStartDisplay").value = formatStartDate(button.dataset.date);
+      $("#habitCalendar").classList.add("hidden");
+    });
   }
 
   window.enableAndroidHomeLogo = function () {

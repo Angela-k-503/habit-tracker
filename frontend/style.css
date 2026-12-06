@@ -175,7 +175,8 @@ html.android-webview .android-home-logo:not([hidden]) { display: block; }
 #modalContainer dialog { width: min(100% - 28px, 560px); max-width: 560px; max-height: min(92dvh, 900px); margin: auto; padding: 0; overflow: auto; border: 1px solid rgb(200 198 184 / 90%); border-radius: 22px; background: var(--bg); color: var(--ink); box-shadow: var(--shadow); }
 #modalContainer dialog::backdrop { background: rgb(25 26 23 / 48%); }
 .dialog-form, .options-content { display: grid; gap: 11px; padding: 26px; }
-.dialog-form > label, .dialog-form label { font-size: .9rem; font-weight: 650; }
+.dialog-form > label, .dialog-form label { font-size: 1rem; font-weight: 650; }
+.dialog-form fieldset legend { font-size: 1rem; }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .segmented, .frequency-options, .custom-days { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 9px 0; border: 0; }
 fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size: .9rem; font-weight: 720; }
@@ -189,10 +190,25 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
 .dialog-form.frequency-custom .custom-days { display: flex; }
 .dialog-form.reminder-enabled .reminder-fields { display: grid; gap: 8px; }
 .dialog-form.tracks-cumulative .reminder-at, .dialog-form.tracks-checkoff .reminder-interval, .dialog-form.tracks-timer .reminder-interval { display: none; }
+.date-field { display: grid; gap: 6px; }
+.date-input-wrap { position: relative; display: flex; align-items: center; }
+#habitStartDisplay { padding-right: 50px; cursor: pointer; }
+#habitStartToggle { position: absolute; right: 5px; display: grid; width: 38px; min-height: 38px; place-items: center; padding: 7px; border: 0; background: transparent; }
+#habitStartToggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.date-calendar { position: absolute; top: calc(100% + 7px); right: 0; z-index: 20; width: 290px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--bg); box-shadow: var(--shadow); }
+.calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.calendar-header button { width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; font-size: 1.4rem; }
+.calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+.calendar-weekdays { margin-bottom: 6px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.calendar-days button { min-height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; font-size: .85rem; }
+.calendar-days button:hover:not(:disabled) { background: var(--surface-strong); box-shadow: none; }
+.calendar-days button.selected { background: var(--green); color: white; }
+.calendar-days button:disabled { opacity: .3; cursor: not-allowed; }
+.calendar-days button.outside-month { color: var(--muted); }
 .tracking-fields label.disabled-option { opacity: .42; }
 .tracking-fields input[type="radio"] { margin: 0; flex: 0 0 20px; }
-.tracking-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.tracking-fields label { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; white-space: nowrap; }
+.tracking-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; padding: 9px 0; border: 0; }
+.tracking-fields label { display: inline-flex; flex: 0 0 auto; min-height: 44px; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); font-weight: 550; white-space: nowrap; }
 .quit-target-label { display: none; margin-left: 5px; color: var(--danger); }
 .dialog-form.is-quit .quit-target-label { display: inline; }
 .preview-panel { margin-top: 7px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
