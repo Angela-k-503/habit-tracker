@@ -8,9 +8,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
-import android.graphics.Insets;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -45,7 +42,6 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         webView = new WebView(this);
-        configureEdgeToEdgeInsets();
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
         webView.getSettings().setAllowFileAccess(false);
@@ -88,28 +84,6 @@ public final class MainActivity extends Activity {
         });
         setContentView(webView);
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
-    }
-
-    private void configureEdgeToEdgeInsets() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return;
-
-        getWindow().setDecorFitsSystemWindows(false);
-        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
-
-        WindowInsetsController controller = getWindow().getInsetsController();
-        if (controller != null) {
-            int lightSystemBars =
-                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS |
-                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            controller.setSystemBarsAppearance(lightSystemBars, lightSystemBars);
-        }
-
-        webView.setOnApplyWindowInsetsListener((view, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsets.Type.systemBars());
-            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return WindowInsets.CONSUMED;
-        });
     }
 
     @Override
