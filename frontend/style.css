@@ -71,13 +71,17 @@ main { width: min(calc(100% - 292px), 1450px); margin: 0 auto 0 292px; padding: 
 .date-copy { display: grid; gap: 2px; }
 .date-line { display: flex; align-items: center; gap: 12px; }
 .android-home-logo { display: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px; object-fit: cover; }
-html.android-webview .android-home-logo:not([hidden]) { display: block; }
+html.android-webview .android-home-logo:not([hidden]) { display: block; width: 64px; height: 64px; margin-top: 8px; }
+html.android-webview .date-header { align-items: flex-start; margin-bottom: 0; }
+html.android-webview .date-line { align-items: flex-start; }
+html.android-webview .reminder-menu { align-self: flex-start; margin-left: 0; }
+html.android-webview .date-subline { margin: -34px 0 22px 76px; }
 .date-picker-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
 .home-date-wrap { position: relative; display: flex; align-items: center; gap: 2px; }
 #focusDate { width: 5.8em; min-height: 48px; padding: 0; border: 0; background: transparent; font-family: Fraunces, Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 500; letter-spacing: -.035em; cursor: pointer; }
 #focusDateToggle { position: static; display: grid; flex: 0 0 38px; width: 38px; min-height: 38px; place-items: center; padding: 7px; border: 0; background: transparent; color: var(--muted); }
 #focusDateToggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#focusDateToggle:hover { background: var(--surface); box-shadow: none; }
+#focusDateToggle:hover { background: transparent; border-color: transparent; box-shadow: none; }
 #focusDate:hover { border-color: transparent; box-shadow: none; }
 .date-subline { display: flex; align-items: center; gap: 14px; margin: -16px 0 22px; color: var(--muted); font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 400; letter-spacing: -.035em; }
 .text-button { min-height: 32px; padding: 2px 8px; border: 0; background: transparent; color: var(--terracotta); font-weight: 700; }
@@ -125,7 +129,7 @@ html.android-webview .android-home-logo:not([hidden]) { display: block; }
 .habit-main { min-width: 0; }
 .habit-title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 9px; }
 .habit-name { min-height: 34px; padding: 0; border: 0; background: transparent; font-weight: 720; letter-spacing: -.01em; text-align: left; text-decoration: none; }
-.habit-name:hover { color: var(--green); text-decoration: underline; }
+.habit-name:hover { border-color: transparent; background: transparent; box-shadow: none; color: var(--green); text-decoration: underline; }
 .habit-tag { color: var(--muted); font-size: .8rem; font-weight: 500; }
 .habit-subtitle { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.4; }
 .habit-row.over-limit .habit-name, .habit-row.over-limit .habit-subtitle { color: var(--danger); }
@@ -201,6 +205,7 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
 .date-input-wrap { position: relative; display: flex; align-items: center; }
 #habitStartDisplay { padding-right: 50px; cursor: pointer; }
 #habitStartToggle { position: absolute; right: 5px; display: grid; width: 38px; min-height: 38px; place-items: center; padding: 7px; border: 0; background: transparent; }
+#habitStartToggle:hover { border-color: transparent; background: transparent; box-shadow: none; }
 #habitStartToggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .date-calendar { position: absolute; top: calc(100% + 7px); right: 0; z-index: 20; width: 290px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--bg); box-shadow: var(--shadow); }
 .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
