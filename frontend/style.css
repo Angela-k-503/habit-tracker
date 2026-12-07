@@ -130,10 +130,10 @@ html.android-webview .date-subline { margin: -34px 0 22px 76px; }
 .drag-handle:active { cursor: grabbing; }
 .habit-main { min-width: 0; }
 .habit-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; }
-.habit-name { min-height: 0; padding: 0; border: 0; background: transparent; font-size: 1.3rem; font-weight: 720; line-height: 1.2; letter-spacing: -.01em; text-align: left; text-decoration: none; }
+.habit-name { min-height: 0; padding: 0; border: 0; background: transparent; font-size: 1.3rem; font-weight: 720; line-height: 1.1; letter-spacing: -.01em; text-align: left; text-decoration: none; }
 .habit-name:hover { border-color: transparent; background: transparent; box-shadow: none; color: var(--green); text-decoration: underline; }
 .habit-tag { color: var(--muted); font-size: .8rem; font-weight: 500; }
-.habit-subtitle { margin: 2px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.3; }
+.habit-subtitle { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.2; }
 .habit-row.over-limit .habit-name, .habit-row.over-limit .habit-subtitle { color: var(--danger); }
 .habit-row.stop-now .habit-subtitle { color: var(--amber); }
 .auto-badge { display: inline-flex; min-height: 23px; align-items: center; padding: 1px 9px; border: 1px solid rgb(107 105 96 / 16%); border-radius: 999px; background: #EAE9E1; color: var(--muted); font-size: .7rem; font-weight: 750; letter-spacing: .02em; }
