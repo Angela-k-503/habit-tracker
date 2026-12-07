@@ -118,7 +118,7 @@ html.android-webview .date-subline { margin: -34px 0 22px 76px; }
 .swipe-action.archive-action { background: var(--danger); }
 .habit-row { position: relative; display: grid; grid-template-columns: 35px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 88px; padding: 14px 16px 14px 11px; border: 1px solid rgb(200 198 184 / 82%); border-radius: var(--radius-card); background: var(--surface-raised); box-shadow: var(--shadow-soft); touch-action: pan-y; transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
 .habit-row:hover { border-color: #B5B3A6; box-shadow: 0 9px 24px rgb(44 44 44 / 8%); }
-.habit-row:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgb(58 122 82 / 10%); }
+.habit-row:has(:focus-visible) { border-color: var(--green); box-shadow: 0 0 0 3px rgb(58 122 82 / 10%); }
 .habit-row.swiping { transition: none; }
 .habit-row.swipe-left { transform: translateX(-36%); }
 .habit-row.swipe-right { transform: translateX(36%); }
@@ -245,6 +245,7 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
   main { width: 100%; max-width: 760px; margin: 0 auto; padding: 25px 20px calc(100px + env(safe-area-inset-bottom)); }
   .bottom-nav { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px max(10px, env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(200 198 184 / 80%); background: rgb(240 239 232 / 96%); box-shadow: 0 -7px 24px rgb(44 44 44 / 6%); }
   .bottom-nav a, .bottom-nav button { min-height: 58px; flex-direction: column; gap: 3px; padding: 5px 4px; font-size: .72rem; }
+  .bottom-nav a, .bottom-nav button { -webkit-tap-highlight-color: transparent; }
   .bottom-nav svg { width: 19px; height: 19px; }
   .bottom-nav button:not([aria-current="page"]) { color: var(--green); }
   .analytics-grid { grid-template-columns: 1fr; }
