@@ -123,6 +123,8 @@ html.android-webview .date-subline { margin: -34px 0 22px 76px; }
 .habit-row.swipe-left { transform: translateX(-36%); }
 .habit-row.swipe-right { transform: translateX(36%); }
 .habit-row.drag-target { outline: 2px dashed var(--green); outline-offset: -3px; }
+.habit-row.is-build { background: color-mix(in srgb, var(--green) 8%, var(--bg)); }
+.habit-row.is-quit { background: color-mix(in srgb, var(--terracotta) 8%, var(--bg)); }
 .drag-handle { display: grid; width: 32px; min-height: 44px; place-items: center; border-color: transparent; background: transparent; color: #969387; font-weight: 800; letter-spacing: -3px; cursor: grab; user-select: none; touch-action: none; }
 .drag-handle:hover { border-color: transparent; background: var(--surface); box-shadow: none; color: var(--ink); }
 .drag-handle:active { cursor: grabbing; }
@@ -256,6 +258,10 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
   .notification-inbox { position: fixed; top: 84px; right: 12px; width: min(390px, calc(100vw - 24px)); max-height: min(70dvh, 620px); }
   #modalContainer dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: min(92dvh, 900px); margin: 0; border-radius: 22px 22px 0 0; }
   .dialog-form, .options-content { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); }
+  #timerPauseDialog .vertical-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #timerPauseDialog .vertical-actions > button { width: 100%; min-width: 0; }
+  .habit-name { font-size: 1.05rem; }
+  .habit-subtitle { font-size: .92rem; }
 }
 @media (min-width: 1180px) {
   .habit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -270,7 +276,9 @@ fieldset legend { width: 100%; margin-bottom: 6px; color: var(--ink); font-size:
   .reminder-menu { margin-left: 22px; }
   .habit-row { grid-template-columns: 26px minmax(0, 1fr) auto; gap: 6px; }
   .habit-controls { gap: 4px; }
-  .control-button { width: 42px; min-width: 42px; height: 42px; }
+  .control-button { width: 42px; min-width: 42px; height: 42px; line-height: 1; font-family: Arial, sans-serif; text-align: center; }
+  .check-control span { line-height: 1; }
+  .check-control input:checked + span::after { line-height: 1; font-family: Arial, sans-serif; }
   .drag-handle { width: 27px; }
   .panel { padding: 18px; }
   .panel-heading { align-items: flex-start; }

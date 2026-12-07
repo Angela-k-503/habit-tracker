@@ -57,8 +57,11 @@
   }
 
   function timerText(seconds) {
-    const minutes = Math.max(0, Math.floor(seconds / 60));
-    return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+    const total = Math.max(0, Math.floor(Number(seconds) || 0));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+    return [hours, minutes, secs].map(value => String(value).padStart(2, "0")).join(":");
   }
 
   function formatDate(value, options) {
@@ -116,7 +119,7 @@
     editBackground.className = "swipe-action edit-action";
     editBackground.textContent = "Edit";
     const row = document.createElement("article");
-    row.className = "habit-row";
+    row.className = "habit-row " + (habit.type === "quit" ? "is-quit" : "is-build");
     row.dataset.id = habit.id;
 
     const handle = makeButton("::", "drag-handle", "Reorder " + habit.name);
